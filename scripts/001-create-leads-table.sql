@@ -1,0 +1,55 @@
+-- Create leads table to store lead data from ContactOut API
+CREATE TABLE IF NOT EXISTS leads (
+  id SERIAL PRIMARY KEY,
+  linkedin_url VARCHAR(500) UNIQUE NOT NULL,
+  li_vanity VARCHAR(255),
+  full_name VARCHAR(255),
+  title VARCHAR(500),
+  headline TEXT,
+  company_name VARCHAR(255),
+  company_url VARCHAR(500),
+  company_domain VARCHAR(255),
+  company_email_domain VARCHAR(255),
+  company_overview TEXT,
+  company_type VARCHAR(100),
+  company_size INTEGER,
+  company_country VARCHAR(100),
+  company_revenue BIGINT,
+  company_founded_at INTEGER,
+  company_industry VARCHAR(255),
+  company_headquarter TEXT,
+  company_website VARCHAR(500),
+  company_logo_url VARCHAR(500),
+  company_specialties JSONB,
+  company_locations JSONB,
+  location VARCHAR(255),
+  country VARCHAR(255),
+  industry VARCHAR(255),
+  experience JSONB,
+  education JSONB,
+  skills JSONB,
+  summary TEXT,
+  languages JSONB,
+  certifications JSONB,
+  publications JSONB,
+  projects JSONB,
+  followers INTEGER,
+  updated_at_source TIMESTAMP,
+  profile_picture_url VARCHAR(500),
+  job_function VARCHAR(255),
+  seniority VARCHAR(100),
+  work_status VARCHAR(100),
+  contact_availability JSONB,
+  personal_emails JSONB,
+  work_emails JSONB,
+  work_email_status JSONB,
+  phones JSONB,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create index for faster lookups
+CREATE INDEX IF NOT EXISTS idx_leads_linkedin_url ON leads(linkedin_url);
+CREATE INDEX IF NOT EXISTS idx_leads_full_name ON leads(full_name);
+CREATE INDEX IF NOT EXISTS idx_leads_company_name ON leads(company_name);
+CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads(created_at);
